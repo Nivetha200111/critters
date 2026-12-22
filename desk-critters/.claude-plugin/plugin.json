@@ -1,0 +1,10 @@
+{
+  "name": "desk-critters",
+  "version": "0.1.0",
+  "description": "Guides Claude in building you a small desktop app of your own that shows your running AI coding sessions as animated characters. Instructions only.",
+  "author": { "name": "Nivetha200111" },
+  "homepage": "https://github.com/Nivetha200111/critters",
+  "repository": "https://github.com/Nivetha200111/critters",
+  "license": "MIT",
+  "keywords": ["desktop-pet", "sessions", "notifications", "windows"]
+}
