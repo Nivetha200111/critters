@@ -1,0 +1,8 @@
+{
+  "name": "critters",
+  "version": "1.0.0",
+  "description": "Your running AI agent sessions as cute always-on-top desktop critters. Windows only.",
+  "author": { "name": "Nivetha200111" },
+  "license": "MIT",
+  "keywords": ["desktop-pet", "sessions", "windows", "notifications", "codex", "gemini"]
+}

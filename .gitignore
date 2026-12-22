@@ -1,0 +1,9 @@
+# Built
+Critters.exe
+
+# Yours: where your critters stand, by session id
+critters-settings.txt*
+
+# Test pictures and made-up sessions
+test/out/
+__pycache__/

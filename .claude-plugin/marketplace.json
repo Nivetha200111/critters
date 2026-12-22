@@ -1,0 +1,8 @@
+{
+  "name": "critters",
+  "description": "Your AI agent sessions as desktop critters",
+  "owner": { "name": "Nivetha200111" },
+  "plugins": [
+    { "name": "critters", "source": "./", "description": "Your running AI agent sessions as cute always-on-top desktop critters. Windows only." }
+  ]
+}
