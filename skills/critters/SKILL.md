@@ -1,12 +1,12 @@
 ---
 name: critters
-description: Show the user's running AI agent sessions (Claude, Codex, Gemini, Antigravity, Grok Bot, Docker sandboxes) as cute always-on-top desktop critters on Windows, or change how they look and behave. Use when the user asks to start, show, stop or hide the critters, or wants their own version, such as a new animal, colour, hat, mood, sound, nickname or agent.
+description: Show the user's running AI agent sessions (Claude, Codex, Gemini, Antigravity, Grok Bot, Docker sandboxes) as cute always-on-top desktop critters on Windows, with a clock that shows plan usage, or change how they look and behave. Use when the user asks to start, show, stop or hide the critters, or wants their own version, such as a new object or animal, colour, mood, sound, nickname or agent.
 argument-hint: "[start | stop | status | what to change]"
 ---
 
 # Critters
 
-A small Windows app that shows every running agent session as a pixel critter. It only reads the agents' own local files and sends nothing anywhere. It is built from the source in this plugin, on the user's PC, with the C# compiler that comes with Windows.
+A small Windows app that shows every running agent session as an enchanted castle object in tiny pixels, and a mantel clock with the usage limits. It reads the agents' own local files and sends nothing anywhere; for fresh Claude limits it may run `claude -p /usage`, which uses no tokens. It is built from the source in this plugin, on the user's PC, with the C# compiler that comes with Windows.
 
 The user asked: $ARGUMENTS
 
@@ -35,7 +35,9 @@ After the first start, tell the user in a line or two: drag a critter to move it
 
 | To change | Look in |
 |---|---|
-| Looks: colours, faces, hats, what each mood does | `src/Sprite.cs`: `Coats` has one row of colours per agent, `DrawHat` the hats, `InFront` the props. Everything is blocks on a 26 x 24 grid, `P(x, y, width, height, colour)` |
+| Looks | `src/Sprite.cs`. `Coats` has one row of colours per agent. `Character` picks the object: the agent decides the colour, the session the object (`Form`). Each object is a method such as `Teapot`, drawn with `Fill`, `Oval`, `Box` and `Tube` on a stage 104 wide and 96 high with the floor at 92; it ends with `FaceAt(x, y)`. To add one, write its method, add it to `Character` and raise `Forms`. `Strike` says how each mood moves, `InFront` holds the props, `Quirk` the little habits at rest, and `Dust` and `Glow` the magic |
+| Eyes and mouths | `OpenEye`, `JoyEye`, `ShutEye`, `HappyEye` and `Mouth` in `src/Sprite.cs`, one letter per pixel |
+| The usage clock | `src/Usage.cs` for the numbers, `Clock` in `src/Sprite.cs` for the looks, `hooks/register.ts` in the plugin for passing on Claude's limits |
 | Words, speech bubbles, menu, windows | `src/App.cs` |
 | Nicknames shown while names are hidden | `src/Nicknames.cs` |
 | Sounds | `src/Chime.cs` |

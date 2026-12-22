@@ -1,8 +1,8 @@
 # Critters
 
-Your running AI agent sessions as little pixel critters on your desktop. They type while your agent types, nap when it is idle, and go "Hey!" when it finishes or needs you.
+Your running AI agent sessions as tiny enchanted castle objects on your desktop: a candlestick, a teapot, a chipped teacup, a feather duster and friends. They write while your agent writes, nap when it is idle, and go "Hey!" when it finishes or needs you. A mantel clock shows how much of your usage is gone.
 
-![Ten critters: typing, running, asking a question, thinking, reading, celebrating and napping](docs/demo.gif)
+![Ten critters: writing, running, asking a question, thinking, showing usage, celebrating and napping](docs/demo.gif)
 
 For Windows 10 and 11.
 
@@ -28,7 +28,7 @@ Then ask Claude to "start the critters", or type `/critters:critters`. The first
 Ask Claude, for example:
 
 - "Make my Codex critter a frog"
-- "Give the critters a wizard hat"
+- "Add a grandfather clock"
 - "Add a critter for the agent I use"
 
 Claude makes your own copy of the source in `.critters\source` in your user folder, changes it there, tests it and swaps the critters. Plugin updates leave your copy alone. To go back to the original, rename or delete that `source` folder and start the critters again.
@@ -37,10 +37,17 @@ Claude makes your own copy of the source in `.critters\source` in your user fold
 
 - **Move:** drag one, or Shift+drag to move them all.
 - **Open:** click a Claude or Codex critter to open its session in the desktop app.
+- **Colour:** each agent has its own. Claude is gold, Codex violet, Gemini blue, Antigravity green, Grok Bot grey, and Docker is always the blue wardrobe.
 - **Right-click:** hide names, hide nappers, sounds, which agents to show, size, line up again, quit.
 - **Hide names:** swaps session names for nicknames that hint at the topic, such as Penny for pricing, and hides the questions too. Good for sharing your screen.
 
 They do not start with Windows. To make them, put a shortcut to `.critters\Critters.exe` in the folder that `shell:startup` opens.
+
+## The usage clock
+
+The ring around its face fills up with whichever limit is closest to running out: green, then gold from 75%, then red from 90%. The two bars below are your weekly limits, Claude on top and Codex underneath. Point at the clock for every limit, when it resets and how old the reading is. It speaks up once when a limit passes 90%. To hide it, right-click and untick Usage.
+
+Codex writes its limits into its own session files. For Claude, this plugin passes on the numbers Claude Code already has after each reply. If there are none, the clock runs Claude Code's own `/usage` command, at most once an hour and only if you have used Claude since. That uses no tokens. Limits show up only for subscription plans.
 
 ## Who shows up
 
@@ -57,7 +64,7 @@ None of these agents promise to keep their files the way they are, so an update 
 
 ## Privacy
 
-Critters reads the agents' own files on your PC and asks the local Docker, if you have it. It makes no internet connections and never writes to an agent's files. Its own settings and any error note stay in `.critters` in your user folder.
+Critters reads the agents' own files on your PC and asks the local Docker, if you have it. It never writes to an agent's files and makes no internet connections itself. The one thing that goes online on its behalf is Claude Code, when the clock asks it for `/usage`. Its settings, the usage percentages and any error note stay in `.critters` in your user folder.
 
 ## Without Claude
 

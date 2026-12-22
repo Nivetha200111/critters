@@ -14,7 +14,7 @@ using System.Web.Script.Serialization;
 
 namespace Critters
 {
-    public enum Kind { Claude, Codex, Gemini, Antigravity, Grok, Docker }
+    public enum Kind { Claude, Codex, Gemini, Antigravity, Grok, Docker, Usage }
     public enum Mood { Thinking, Typing, Running, Reading, Web, Team, Tool, Talking, Waiting, Done, Idle, Sleeping }
 
     public class Session
@@ -26,6 +26,8 @@ namespace Critters
         public long StartedAt;
         public DateTime? Since;
         public Mood Mood;
+        public string Status, Tip; // shown instead of the mood in words, and instead of the usual hover text
+        public double[] Levels; // for the clock
     }
 
     public interface ISource { List<Session> Scan(); }
@@ -41,6 +43,7 @@ namespace Critters
             var home = fakeHome ?? Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
             var roaming = fakeHome == null ? Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData) : Path.Combine(home, "AppData", "Roaming");
             var live = fakeHome == null;
+            sources.Add(new UsageSource(home, live));
             sources.Add(new ClaudeSource(Path.Combine(home, ".claude")));
             sources.Add(new CodexSource(Path.Combine(home, ".codex"), live));
             sources.Add(new CodexSource(Path.Combine(home, ".codex-t3"), live));

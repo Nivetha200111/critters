@@ -34,7 +34,8 @@ namespace Critters
             new[] { "Twinkle", "Stardust", "Comet", "Nova", "Sparkle", "Orbit" },
             new[] { "Floaty", "Balloon", "Feather", "Dandelion", "Minty", "Kite" },
             new[] { "Smokey", "Pebble", "Shadow", "Pepper", "Cosmo", "Licorice" },
-            new[] { "Moby", "Splash", "Bubbles", "Captain", "Snorkel", "Anchor" }
+            new[] { "Moby", "Splash", "Bubbles", "Captain", "Snorkel", "Anchor" },
+            new[] { "Tick", "Tock" }
         };
 
         static readonly string[] Extra = { "Mochi", "Pickle", "Noodle", "Waffle", "Pudding", "Bean", "Dumpling", "Tofu", "Cocoa", "Muffin", "Olive", "Peanut", "Maple", "Clover", "Pretzel", "Nugget" };

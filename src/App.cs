@@ -42,9 +42,9 @@ namespace Critters
         public double Above { get { return bubble.Visibility == Visibility.Visible ? bubble.ActualHeight : 0; } }
         public bool Calling { get { return bubble.Visibility == Visibility.Visible; } }
 
-        public CritterView(int hat, int phase)
+        public CritterView(int form, int phase)
         {
-            Sprite.Hat = hat;
+            Sprite.Form = form;
             Sprite.Phase = phase;
             Cursor = Cursors.Hand;
             var text = new StackPanel();
@@ -93,6 +93,8 @@ namespace Critters
             var question = before == Mood.Waiting && s.Mood == Mood.Waiting && s.Ask != Session.Ask;
             Session = s;
             Sprite.Kind = s.Kind;
+            if (s.Levels != null) Sprite.Levels = s.Levels;
+            hideName = hideName && s.Kind != Kind.Usage; // nothing private about the time
             var resting = s.Mood == Mood.Done || s.Mood == Mood.Idle;
             if (Calling && s.Mood != Mood.Waiting && (!resting || (DateTime.UtcNow - calledAt).TotalMinutes > 2)) Hush();
             if (news || (question && Calling)) Call(hideName);
@@ -108,10 +110,10 @@ namespace Critters
             says.LineHeight = Math.Ceiling(says.FontSize * 1.3);
             says.MaxHeight = says.LineHeight * 5;
             name.Text = hideName ? Nickname : s.Name;
-            doing.Text = Words(mood);
+            doing.Text = s.Status ?? Words(mood);
             doing.Foreground = mood == Mood.Waiting ? Brushes.Gold : mood == Mood.Done ? Brushes.LightGreen
                 : mood == Mood.Idle || mood == Mood.Sleeping ? Brushes.Silver : Brushes.LightSalmon;
-            ToolTip = (hideName ? Nickname : s.Name + (string.IsNullOrEmpty(s.Detail) || s.Detail == s.Name ? "" : "\n" + s.Detail)) + "\n" + s.Kind + ": " + Words(s.Mood)
+            ToolTip = s.Tip ?? (hideName ? Nickname : s.Name + (string.IsNullOrEmpty(s.Detail) || s.Detail == s.Name ? "" : "\n" + s.Detail)) + "\n" + s.Kind + ": " + Words(s.Mood)
                 + (s.Since == null ? "" : Ago(DateTime.UtcNow - s.Since.Value)) + (s.Link == null ? "" : "\nClick to open");
             return news;
         }
@@ -161,8 +163,8 @@ namespace Critters
                 int hash = s.Id.Aggregate(17, (h, c) => (h * 31 + c) & 0xFFFFFF);
                 if (!views.TryGetValue(s.Id, out v))
                 {
-                    int hat = Free(hash, Sprite.Hats, n => views.Values.Any(o => o.Sprite.Hat == n));
-                    views[s.Id] = v = new CritterView(hat, hash % 97);
+                    int form = Free(hash, Sprite.Forms, n => views.Values.Any(o => o.Sprite.Form == n && o.Session.Kind != Kind.Docker && o.Session.Kind != Kind.Usage));
+                    views[s.Id] = v = new CritterView(form, hash % 97);
                 }
                 var theme = Nicknames.ThemeOf(s.Name);
                 if (theme != v.Theme) // new here, or given a proper title since
@@ -272,7 +274,7 @@ namespace Critters
                 var s = p.View.Sprite;
                 s.Age++;
                 // Resting critters move slowly, so they are drawn less often.
-                var calm = (s.Mood == Mood.Idle || s.Mood == Mood.Sleeping) && s.Age > 8 && !s.Held && s.Kind != Kind.Docker;
+                var calm = (s.Mood == Mood.Idle || s.Mood == Mood.Sleeping) && s.Age > 8 && !s.Held;
                 if (calm && (frame + s.Phase) % 2 != 0) continue;
                 s.Frame = frame;
                 s.Refresh();
@@ -550,7 +552,7 @@ namespace Critters
         {
             gang.Quiet = true;
             watcher.WaitForSlowOnes();
-            File.WriteAllLines(file, gang.Update(watcher.Scan()).Select(v => string.Join("\t", v.Session.Mood, v.Session.Kind, v.Session.Name, v.Nickname, v.Session.Ask)));
+            File.WriteAllLines(file, gang.Update(watcher.Scan()).Select(v => string.Join("\t", v.Session.Mood, v.Session.Kind, v.Session.Name, v.Nickname, v.Session.Ask, v.Session.Status, v.Session.Levels == null ? "" : string.Join(",", v.Session.Levels))));
         }
 
         // Test aid: every critter at three moments of its animation, on dark, mid and light backdrops.

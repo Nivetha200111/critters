@@ -46,6 +46,7 @@ namespace Critters
             if (!IsAlive((int)Data.Num(d, "pid"), Data.Str(d, "procStart"))) return null;
 
             var folder = Data.FolderName(Data.Str(d, "cwd"));
+            if (folder == UsageSource.Folder) return null; // only the clock asking for the time
             var host = Data.Str(d, "hostSessionId");
             var s = new Session
             {

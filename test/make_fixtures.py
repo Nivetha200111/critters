@@ -151,6 +151,21 @@ for name, kind, message, ago in bots:
     shown += not name.startswith("BAD")
 blob("sand.client.slice.account.x.roster.last-roster", {"rows": rows})
 
+# ---- Usage: the plugin's newer numbers win, a window that is over counts as 0, and the newest Codex log is the one used
+def later(hours): return datetime.fromtimestamp(time.time() + hours * 3600, timezone.utc).isoformat()
+
+
+old = [{"kind": "session", "group": "session", "percent": 5, "resets_at": later(1)}, {"kind": "weekly_all", "group": "weekly", "percent": 6, "resets_at": later(50)},
+       {"kind": "weekly_scoped", "group": "weekly", "percent": 32, "resets_at": later(50), "scope": {"model": {"display_name": "Fable"}}}]
+(home / ".claude.json").write_text(json.dumps({"cachedUsageUtilization": {"fetchedAtMs": now - 1_800_000, "utilization": {"limits": old}}}), encoding="utf8")
+(home / ".critters").mkdir(exist_ok=True)
+(home / ".critters" / "usage.json").write_text(json.dumps({"at": now, "limits": [{"kind": "five_hour", "percent": 16.4, "resets_at": later(4)}, {"kind": "seven_day", "percent": 78, "resets_at": later(100)}]}), encoding="utf8")
+for name, ago, used in (("usage-old", 7000, 99), ("usage-new", 5000, 40)):
+    limits = {"primary": {"used_percent": used, "window_minutes": 300, "resets_at": time.time() - 60}, "secondary": {"used_percent": 19.0, "window_minutes": 10080, "resets_at": time.time() + 9e4}}
+    rows = [{"type": "session_meta", "payload": {"id": name, "thread_source": "subagent"}}, {"timestamp": iso(ago), "type": "event_msg", "payload": {"type": "token_count", "rate_limits": limits}}]
+    (codex / f"rollout-{name}.jsonl").write_text("\n".join(map(json.dumps, rows)) + "\n", encoding="utf8")
+shown += 1
+
 # ---- Docker sandboxes: run.ps1 builds a stand-in sbx.exe that prints this list
 d = home / "AppData" / "Local" / "DockerSandboxes" / "bin"
 d.mkdir(parents=True, exist_ok=True)
