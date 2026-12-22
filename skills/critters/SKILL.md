@@ -1,7 +1,7 @@
 ---
 name: critters
 description: Show the user's running AI agent sessions (Claude, Codex, Gemini, Antigravity, Grok Bot, Docker sandboxes) as cute always-on-top desktop critters on Windows, with a clock that shows plan usage, or change how they look and behave. Use when the user asks to start, show, stop or hide the critters, or wants their own version, such as a new object or animal, colour, mood, sound, nickname or agent.
-argument-hint: "[start | stop | status | what to change]"
+argument-hint: "[start | stop | status | autostart | what to change]"
 ---
 
 # Critters
@@ -22,11 +22,12 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "${CLAUDE_PLUGIN_ROOT}/critt
 | `stop` | Closes them |
 | `status` | Says whether they are out, and which source is in use |
 | `customize` | Copies the source to `.critters/source` in the user's folder; `start` builds that copy from then on |
+| `autostart` / `autostart-off` | Starts them at every sign-in to Windows, or undoes that. Only when the user asks for it |
 | `test` | Builds the source in use and checks it against made-up sessions (needs Python 3) |
 
 It works on Windows only. On anything else, say so and stop.
 
-After the first start, tell the user in a line or two: drag a critter to move it, Shift+drag to move them all, click a Claude or Codex one to open its session, right-click for hiding names, sounds, size and quitting. They do not come back by themselves after a restart.
+After the first start, tell the user in a line or two: drag a critter to move it, Shift+drag to move them all, click a Claude or Codex one to open its session, right-click for hiding names, sounds, size and quitting. They do not come back by themselves after a restart unless the user asks for `autostart`.
 
 ## Changing them
 

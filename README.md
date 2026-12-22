@@ -23,6 +23,10 @@ Type them in a terminal session. The plugin then works in the desktop app's Code
 
 Then ask Claude to "start the critters", or type `/critters:critters`. The first start builds the app on your own PC with the C# compiler that comes with Windows, so there is no program to download and nothing else to install.
 
+### If Windows warns you
+
+The app is built on your PC and is not signed, and antivirus programs are wary of such programs. On one PC, Microsoft Defender blocked it as `Trojan:Win32/Bearfoos.A!ml`, a machine-learning guess that has not been reviewed by Microsoft yet. If that happens to you, leave it blocked unless you have read the source and trust it, and ask your IT team first on a work PC.
+
 ## Make them yours
 
 Ask Claude, for example:
@@ -41,7 +45,7 @@ Claude makes your own copy of the source in `.critters\source` in your user fold
 - **Right-click:** hide names, hide nappers, sounds, which agents to show, size, line up again, quit.
 - **Hide names:** swaps session names for nicknames that hint at the topic, such as Penny for pricing, and hides the questions too. Good for sharing your screen.
 
-They do not start with Windows. To make them, put a shortcut to `.critters\Critters.exe` in the folder that `shell:startup` opens.
+They do not start with Windows unless you ask: tell Claude "start the critters with Windows". It puts a shortcut in your Startup folder, and you can ask to turn it off again.
 
 ## The usage clock
 
@@ -62,9 +66,16 @@ Codex writes its limits into its own session files. For Claude, this plugin pass
 
 None of these agents promise to keep their files the way they are, so an update to one can make its critter vanish or guess wrong until this is updated too.
 
+## What it runs
+
+- **The skill** runs `critters.ps1`, only when you ask Claude for the critters. It compiles the C# source in `src` with `csc.exe`, which comes with Windows, and starts or stops the result.
+- **The hook** (`hooks/register.ts`) saves Claude's usage percentages to `.critters\usage.json` after a reply, once the critters have been started on that PC.
+- **The app** lists running programs to see which agents are open, asks Docker and `sbx` for their boxes if you have them, looks where the mouse pointer is so that the critters can look at it, and may run `claude -p /usage`.
+- **Starting with Windows** is off unless you ask for it. It is one shortcut in your Startup folder.
+
 ## Privacy
 
-Critters reads the agents' own files on your PC and asks the local Docker, if you have it. It never writes to an agent's files and makes no internet connections itself. The one thing that goes online on its behalf is Claude Code, when the clock asks it for `/usage`. Its settings, the usage percentages and any error note stay in `.critters` in your user folder.
+Critters reads the agents' own files on your PC and asks the local Docker, if you have it. It never writes to an agent's files and makes no internet connections itself. The one thing that goes online on its behalf is Claude Code, when the clock asks it for `/usage`. Its settings, the usage percentages and any error note stay in `.critters` in your user folder until you delete it.
 
 ## Without Claude
 
@@ -72,9 +83,13 @@ Critters reads the agents' own files on your PC and asks the local Docker, if yo
 powershell -ExecutionPolicy Bypass -File .\critters.ps1 start
 ```
 
-The other words are `stop`, `status`, `customize` and `test`. `test` needs Python 3: it shows the app made-up sessions from every agent and checks each mood, question and nickname.
+The other words are `stop`, `status`, `customize`, `autostart`, `autostart-off` and `test`. `test` needs Python 3: it shows the app made-up sessions from every agent and checks each mood, question and nickname.
 
-To remove everything, run `stop`, uninstall the plugin and delete the `.critters` folder.
+To remove everything, run `autostart-off` and `stop`, uninstall the plugin and delete the `.critters` folder.
+
+## Help
+
+Something wrong, or a security problem? [Open an issue](https://github.com/Nivetha200111/critters/issues). Please leave session names and file contents out of it.
 
 ## Similar projects
 
