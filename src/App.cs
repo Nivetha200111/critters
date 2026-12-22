@@ -28,7 +28,7 @@ namespace Critters
     class CritterView : StackPanel
     {
         public readonly Sprite Sprite = new Sprite { HorizontalAlignment = HorizontalAlignment.Center };
-        readonly TextBlock name = new TextBlock { Foreground = Brushes.White, FontWeight = FontWeights.SemiBold, TextTrimming = TextTrimming.CharacterEllipsis, TextWrapping = TextWrapping.Wrap, TextAlignment = TextAlignment.Center };
+        readonly TextBlock name = new TextBlock { Foreground = Brushes.White, FontWeight = FontWeights.SemiBold, TextTrimming = TextTrimming.CharacterEllipsis, TextAlignment = TextAlignment.Center };
         readonly TextBlock doing = new TextBlock { TextAlignment = TextAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis };
         readonly TextBlock says = new TextBlock { Foreground = new SolidColorBrush(Color.FromRgb(43, 27, 23)), FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, TextTrimming = TextTrimming.CharacterEllipsis, TextAlignment = TextAlignment.Center };
         readonly StackPanel bubble = new StackPanel { Visibility = Visibility.Collapsed };
@@ -79,7 +79,7 @@ namespace Critters
         {
             return new Border
             {
-                Child = content, CornerRadius = new CornerRadius(9), Padding = new Thickness(8, 3, 8, 4), Margin = new Thickness(3, 3, 3, 2),
+                Child = content, CornerRadius = new CornerRadius(7), Padding = new Thickness(6, 1, 6, 2), Margin = new Thickness(3, 2, 3, 2),
                 HorizontalAlignment = HorizontalAlignment.Center, Background = new SolidColorBrush(Color.FromArgb(225, 43, 34, 31))
             };
         }
@@ -100,10 +100,11 @@ namespace Critters
             Sprite.Mood = mood;
             if (Sprite.Px != px) { Sprite.Px = px; Sprite.InvalidateMeasure(); }
             Width = Sprite.W * px + 6;
-            name.FontSize = 9 + px * 0.5;
+            name.FontSize = 7 + px * 0.5;
             name.LineHeight = Math.Ceiling(name.FontSize * 1.3);
-            name.MaxHeight = name.LineHeight * 2; // long names get two lines
-            doing.FontSize = says.FontSize = 8.5 + px * 0.5;
+            name.MaxHeight = name.LineHeight; // one line; hovering shows a long name in full
+            doing.FontSize = 6.5 + px * 0.5;
+            says.FontSize = 7.5 + px * 0.5;
             says.LineHeight = Math.Ceiling(says.FontSize * 1.3);
             says.MaxHeight = says.LineHeight * 5;
             name.Text = hideName ? Nickname : s.Name;
@@ -430,7 +431,7 @@ namespace Critters
                 x -= p.Window.ActualWidth;
             }
             // Rows stack upwards, and everyone shuffles down if that would run off the top of the screen.
-            // Tops line up within a row, so critters with one-line and two-line names stand level.
+            // Tops line up within a row, so the critters stand level.
             var heights = rows.Select(r => r.Count == 0 ? 0 : r.Max(p => p.Height)).ToList();
             var y = Math.Max(bottom, SystemParameters.VirtualScreenTop + heights.Sum());
             for (int i = 0; i < rows.Count; i++)
